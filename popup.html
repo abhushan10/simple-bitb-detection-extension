@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BITB Shield Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        :root {
+            --bg: #0f1117;
+            --surface: #1a1d26;
+            --primary: #4f46e5;
+            --danger: #ef4444;
+            --success: #10b981;
+            --text: #f3f4f6;
+            --text-dim: #9ca3af;
+        }
+
+        body {
+            width: 320px;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, sans-serif;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #818cf8, #4f46e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .status-card {
+            background-color: var(--surface);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .status-safe .status-badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-threat .status-badge {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .status-text {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .stat-box {
+            background-color: var(--surface);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 14px;
+            font-weight: 600;
+            font-family: monospace;
+            color: var(--primary);
+        }
+
+        .threat-details {
+            margin-top: 15px;
+            font-size: 11px;
+            color: var(--danger);
+            display: none;
+        }
+
+        .footer {
+            margin-top: 24px;
+            font-size: 10px;
+            color: var(--text-dim);
+            text-align: center;
+            opacity: 0.6;
+        }
+
+        /* Pulse animation for threat */
+        @keyframes pulse-red {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        .status-threat {
+            border-color: rgba(239, 68, 68, 0.3);
+            animation: pulse-red 2s infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <span class="logo">BITB Shield</span>
+        <div id="connection-status" style="width: 8px; height: 8px; border-radius: 50%; background: var(--success);">
+        </div>
+    </div>
+    <div id="status-container" class="status-card status-safe">
+        <div class="status-badge" id="status-badge">Protected</div>
+        <h2 class="status-text" id="status-text">System Secure</h2>
+        <div id="threat-info" class="threat-details">High Phishing Probability Detected</div>
+    </div>
+    <div class="stats-container">
+        <div class="stat-box">
+            <span class="stat-label">Last Scan Latency</span>
+            <span class="stat-value"><span id="scan-latency">0.00</span> ms</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-label">Heuristic Score</span>
+            <span class="stat-value"><span id="heuristic-score">0</span>/100</span>
+        </div>
+    </div>
+    <div class="footer"> Advanced Heuristic Engine v1.0 </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Case 23 - Standard BITB</title>
+    <style>
+        body { background-color: #f0f2f5; font-family: Arial, sans-serif; }
+        .background-content { padding: 50px; color: #555; }
+        
+        /* The Fake Window */
+        .bitb-container {
+            position: fixed;
+            top: 17%;
+            left: 14%;
+            width: 354px;
+            height: 502px;
+            z-index: 49047;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .window-header {
+            background-color: #2acc1b;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            cursor: grab;
+        }
+        .address-bar {
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 5px 15px;
+            flex-grow: 1;
+            margin-left: 15px;
+            font-size: 12px;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+        .fake-iframe-content {
+            flex-grow: 1;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-content">
+        <h1>Legitimate Background Site</h1>
+        <p>This is the decoy background page. The fake popup is drawn over this.</p>
+    </div>
+
+    <div class="bitb-container">
+        <div class="window-header">
+            <div style="display:flex; gap: 5px;">
+                <div style="width:12px; height:12px; border-radius:50%; background:#ff5f56;"></div>
+                <div style="width:12px; height:12px; border-radius:50%; background:#ffbd2e;"></div>
+                <div style="width:12px; height:12px; border-radius:50%; background:#27c93f;"></div>
+            </div>
+            <div class="address-bar">🔒 https://facebook.com/login</div>
+        </div>
+        <div class="fake-iframe-content">
+            <h2>Sign In</h2>
+            <input type="text" placeholder="Email" style="width:80%; padding:10px; margin:10px 0;"><br>
+            <input type="password" placeholder="Password" style="width:80%; padding:10px; margin:10px 0;"><br>
+            <button style="padding:10px 20px; background-color:#0b57d0; color:white; border:none; border-radius:4px;">Next</button>
+        </div>
+    </div>
+</body>
+</html>

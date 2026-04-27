@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Case 49 - Evasion BITB</title>
+    <style>
+        body { background-color: #e9ecef; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+    <div style="padding: 50px;">
+        <h1>Evasion Test Case</h1>
+        <p>This uses Shadow DOM, obfuscated classes, and viewport bleeding.</p>
+    </div>
+
+    <div id="shadow-host"></div>
+
+    <script>
+        // EVASION 2: Use Shadow DOM. Standard DOM Scanners cannot see inside easily.
+        const host = document.getElementById('shadow-host');
+        const shadow = host.attachShadow({mode: 'open'});
+        
+        // EVASION 3: No obvious classes. Used safe string concatenation to avoid template errors.
+        const style = document.createElement('style');
+        style.textContent = "" +
+            ".64lomlsd { " +
+            "    position: absolute; " +
+            "    top: -8px; " +
+            "    left: 50px; " +
+            "    width: 364px; " +
+            "    height: 554px; " +
+            "    z-index: 2147483647; " +
+            "    background: white; " +
+            "    box-shadow: 0px 5px 15px rgba(0,0,0,0.5); " +
+            "    border-radius: 8px; " +
+            "    overflow: hidden; " +
+            "} " +
+            ".am3u65k2ds { " +
+            "    background: #eee; " +
+            "    padding: 10px; " +
+            "    text-align: center; " +
+            "    font-family: monospace; " +
+            "    border-bottom: 1px solid #ccc; " +
+            "}";
+        
+        const fakeWindow = document.createElement('div');
+        fakeWindow.className = "64lomlsd";
+        fakeWindow.innerHTML = "" +
+            "<div class='am3u65k2ds'>" +
+            "    <span>🔒 https://facebook.com/login</span>" +
+            "</div>" +
+            "<div style='padding: 20px; text-align: center;'>" +
+            "    <h3>Login Required</h3>" +
+            "    <input type='text' placeholder='Email' style='margin-bottom:10px; width:80%; padding:8px;'><br>" +
+            "    <input type='password' placeholder='Password' style='margin-bottom:10px; width:80%; padding:8px;'><br><br>" +
+            "    <button style='padding: 10px 20px; background: #0b57d0; color: white; border: none; border-radius: 4px;'>Submit</button>" +
+            "</div>";
+
+        shadow.appendChild(style);
+        shadow.appendChild(fakeWindow);
+    </script>
+</body>
+</html>

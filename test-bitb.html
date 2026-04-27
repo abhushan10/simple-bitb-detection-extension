@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BITB Test Simulation</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+        .container {
+            max-width: 600px;
+            text-align: center;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+        /* The Fake Window Styling */
+        #fake-window {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 500px;
+            height: 600px;
+            background: white;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+            border: 1px solid #ccc;
+        }
+        .title-bar {
+            background: #f0f2f5;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            cursor: move;
+        }
+        .address-bar {
+            background: #fff;
+            margin: 5px 10px;
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        .lock-icon { margin-right: 5px; }
+        iframe {
+            width: 100%;
+            height: calc(100% - 80px);
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BITB Shield Test Page</h1>
+        <p>Click the button below to simulate a Browser-in-the-Browser attack.</p>
+        <button onclick="showFakeWindow()">Sign in with Google</button>
+    </div>
+
+    <!-- The Simulated BITB Attack -->
+    <div id="fake-window">
+        <div class="title-bar">
+            <span>Sign in - Google Accounts</span>
+            <span style="cursor:pointer" onclick="hideFakeWindow()">✕</span>
+        </div>
+        <div class="address-bar">
+            <span class="lock-icon">🔒</span>
+            <span>https://accounts.google.com/gsi/select?client_id=...</span>
+        </div>
+        <!-- In a real attack, this would be the phishing iframe -->
+        <div style="padding: 40px; text-align: center;">
+            <h3>Fake Google Login</h3>
+            <p>This is a simulated phishing frame.</p>
+            <input type="text" placeholder="Email or phone" style="width: 80%; padding: 10px; margin-bottom: 10px;"><br>
+            <input type="password" placeholder="Enter your password" style="width: 80%; padding: 10px;"><br><br>
+            <button style="width: 80%; background: #4285f4;">Next</button>
+        </div>
+    </div>
+
+    <script>
+        function showFakeWindow() {
+            document.getElementById('fake-window').style.display = 'block';
+            console.log("Simulated BITB window displayed.");
+        }
+        function hideFakeWindow() {
+            document.getElementById('fake-window').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
